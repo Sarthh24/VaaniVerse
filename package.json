@@ -1,0 +1,37 @@
+{
+  "name": "vaaniverse",
+  "version": "1.0.0",
+  "description": "Intelligent multilingual document understanding system",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && python manage.py runserver",
+    "dev:frontend": "cd frontend && npm start",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && pip install -r requirements.txt",
+    "build": "cd frontend && npm run build",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && python manage.py test",
+    "test:frontend": "cd frontend && npm test",
+    "setup": "npm run install:all && npm run migrate && npm run collectstatic",
+    "migrate": "cd backend && python manage.py migrate",
+    "collectstatic": "cd backend && python manage.py collectstatic --noinput",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up",
+    "docker:down": "docker-compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "frontend"
+  ],
+  "keywords": [
+    "multilingual",
+    "document-understanding",
+    "nlp",
+    "ocr",
+    "django",
+    "react"
+  ],
+  "author": "VaaniVerse Team",
+  "license": "MIT"
+}
